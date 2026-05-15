@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
+  --background: #f6f5f2;
   --foreground: #18181b;
+  --panel: #ffffff;
+  --ink-muted: #5f6368;
+  --line: #e5e1d8;
+  --accent: #047857;
+  --accent-strong: #065f46;
+  --amber: #b45309;
 }
 
 @theme inline {
@@ -18,6 +24,19 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(rgba(24, 24, 27, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 24, 27, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
 button,
 input,
 select,
@@ -28,4 +47,14 @@ textarea {
 pre {
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+::selection {
+  background: #bbf7d0;
+  color: #052e16;
+}
+
+.scrollbar-soft {
+  scrollbar-color: #c9c4b8 transparent;
+  scrollbar-width: thin;
 }

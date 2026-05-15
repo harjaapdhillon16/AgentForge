@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, History, WalletCards } from "lucide-react";
 import { useEffect, useState } from "react";
 import { formatEther } from "viem";
 import { useAccount, useBalance } from "wagmi";
@@ -24,12 +24,15 @@ export function WalletClient() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold text-zinc-950">Wallet</h1>
-        <p className="mt-2 text-sm text-zinc-600">Native 0G balance and marketplace transaction history.</p>
+        <section className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+          <h1 className="text-3xl font-semibold text-zinc-950">Wallet</h1>
+          <p className="mt-2 text-sm text-zinc-600">Native 0G balance and marketplace transaction history.</p>
+        </section>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         <Card className="p-5">
-          <p className="text-sm text-zinc-500">Connected wallet</p>
+          <WalletCards className="text-emerald-700" size={20} />
+          <p className="mt-3 text-sm text-zinc-500">Connected wallet</p>
           <p className="mt-2 break-all text-lg font-semibold text-zinc-950">{address ?? "Not connected"}</p>
           {address ? (
             <a className="mt-3 inline-flex items-center gap-1 text-sm text-emerald-700" href={explorerAddressUrl(address)}>
@@ -39,7 +42,8 @@ export function WalletClient() {
           ) : null}
         </Card>
         <Card className="p-5">
-          <p className="text-sm text-zinc-500">0G balance</p>
+          <WalletCards className="text-emerald-700" size={20} />
+          <p className="mt-3 text-sm text-zinc-500">0G balance</p>
           <p className="mt-2 text-3xl font-semibold text-zinc-950">
             {balance
               ? `${Number(formatEther(balance.value)).toLocaleString(undefined, { maximumFractionDigits: 4 })} ${balance.symbol}`
@@ -52,10 +56,11 @@ export function WalletClient() {
         </Card>
       </div>
       <Card className="overflow-hidden">
-        <div className="border-b border-zinc-100 p-5">
+        <div className="flex items-center gap-2 border-b border-stone-100 p-5">
+          <History className="text-emerald-700" size={18} />
           <h2 className="font-semibold text-zinc-950">Transaction history</h2>
         </div>
-        <div className="divide-y divide-zinc-100">
+        <div className="divide-y divide-stone-100">
           {transactions.map((tx) => (
             <a
               key={tx.hash}

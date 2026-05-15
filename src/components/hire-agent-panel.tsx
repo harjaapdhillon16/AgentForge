@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { CheckCircle2, Loader2, LockKeyhole, Send, WalletCards } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { useAccount, useWaitForTransactionReceipt, useWriteContract } from "wagmi";
@@ -83,17 +83,30 @@ export function HireAgentPanel({ agent }: { agent: AgentRecord }) {
   }
 
   return (
-    <Card className="p-5">
-      <div className="flex items-start justify-between gap-3">
+    <Card className="sticky top-24 p-5">
+      <div className="flex items-start justify-between gap-3 border-b border-stone-100 pb-4">
         <div>
           <h2 className="text-lg font-semibold text-zinc-950">Hire this agent</h2>
           <p className="mt-1 text-sm text-zinc-500">Escrow price: {formatOg(agent.price_wei)}</p>
         </div>
         {taskId ? <CheckCircle2 className="text-emerald-600" size={22} /> : null}
       </div>
+      <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
+        <div className="rounded-md border border-stone-200 bg-stone-50 p-3">
+          <WalletCards size={16} className="text-emerald-700" />
+          <p className="mt-2 font-semibold text-zinc-900">Escrowed</p>
+          <p className="mt-1 text-zinc-500">Native 0G</p>
+        </div>
+        <div className="rounded-md border border-stone-200 bg-stone-50 p-3">
+          <LockKeyhole size={16} className="text-emerald-700" />
+          <p className="mt-2 font-semibold text-zinc-900">Logged</p>
+          <p className="mt-1 text-zinc-500">0G Storage</p>
+        </div>
+      </div>
       <div className="mt-4 space-y-3">
         <Label htmlFor="task-input">Task request</Label>
         <Textarea
+          className="min-h-40"
           id="task-input"
           value={input}
           onChange={(event) => setInput(event.target.value)}
@@ -110,8 +123,13 @@ export function HireAgentPanel({ agent }: { agent: AgentRecord }) {
           {status && status !== "Task complete" ? <Loader2 className="animate-spin" size={16} /> : <Send size={16} />}
           {status && status !== "Task complete" ? status : "Pay and run"}
         </Button>
+        {status ? (
+          <div className="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm font-medium text-emerald-800">
+            {status}
+          </div>
+        ) : null}
         {taskId ? (
-          <Link className="block text-sm font-medium text-emerald-700 hover:text-emerald-800" href={`/task/${taskId}`}>
+          <Link className="block rounded-md bg-zinc-950 px-3 py-2 text-center text-sm font-medium text-white" href={`/task/${taskId}`}>
             Open completed task
           </Link>
         ) : null}

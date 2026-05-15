@@ -32,19 +32,19 @@ export function OnboardingClient() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div>
+      <section className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
         <h1 className="text-3xl font-semibold text-zinc-950">Set up AgentForge</h1>
         <p className="mt-2 text-sm leading-6 text-zinc-600">
           Choose how this wallet will use the marketplace. You can still access both dashboards later.
         </p>
-      </div>
+      </section>
 
       <div className="grid gap-4 md:grid-cols-2">
         <button
           type="button"
           onClick={() => setRole("BUYER")}
-          className={`rounded-lg border p-5 text-left transition ${
-            role === "BUYER" ? "border-emerald-500 bg-emerald-50" : "border-zinc-200 bg-white hover:bg-zinc-50"
+          className={`rounded-lg border p-5 text-left shadow-sm transition ${
+            role === "BUYER" ? "border-emerald-500 bg-emerald-50" : "border-stone-200 bg-white hover:bg-stone-50"
           }`}
         >
           <UsersRound className="text-emerald-700" />
@@ -54,8 +54,8 @@ export function OnboardingClient() {
         <button
           type="button"
           onClick={() => setRole("CREATOR")}
-          className={`rounded-lg border p-5 text-left transition ${
-            role === "CREATOR" ? "border-emerald-500 bg-emerald-50" : "border-zinc-200 bg-white hover:bg-zinc-50"
+          className={`rounded-lg border p-5 text-left shadow-sm transition ${
+            role === "CREATOR" ? "border-emerald-500 bg-emerald-50" : "border-stone-200 bg-white hover:bg-stone-50"
           }`}
         >
           <UserRoundCog className="text-emerald-700" />

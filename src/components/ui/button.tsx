@@ -3,10 +3,10 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 
 const variants = {
-  primary: "bg-zinc-950 text-white hover:bg-zinc-800",
-  secondary: "bg-white text-zinc-950 ring-1 ring-zinc-200 hover:bg-zinc-50",
-  ghost: "text-zinc-700 hover:bg-zinc-100",
-  accent: "bg-emerald-600 text-white hover:bg-emerald-700",
+  primary: "bg-zinc-950 text-white shadow-sm hover:bg-zinc-800",
+  secondary: "bg-white text-zinc-950 ring-1 ring-stone-200 hover:bg-stone-50",
+  ghost: "text-zinc-700 hover:bg-stone-100",
+  accent: "bg-emerald-700 text-white shadow-sm hover:bg-emerald-800",
 };
 
 export function Button({
@@ -17,7 +17,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-emerald-200 disabled:cursor-not-allowed disabled:opacity-50",
         variants[variant],
         className,
       )}
@@ -39,7 +39,7 @@ export function ButtonLink({
   return (
     <Link
       className={cn(
-        "inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition",
+        "inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-emerald-200",
         variants[variant],
         className,
       )}

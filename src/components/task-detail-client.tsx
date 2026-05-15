@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, Star } from "lucide-react";
+import { ClipboardList, ExternalLink, FileInput, FileOutput, ShieldCheck, Star, WalletCards } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useWriteContract } from "wagmi";
 import { agentForgeAbi } from "@/lib/contract";
@@ -38,46 +38,53 @@ export function TaskDetailClient({ id }: { id: string }) {
   if (error) return <p className="text-sm text-red-600">{error}</p>;
   if (!task) return <p className="text-sm text-zinc-500">Loading task...</p>;
 
+  const stats = [
+    ["Status", task.status, ClipboardList],
+    ["Price", formatOg(task.price_wei), WalletCards],
+    ["Accuracy", `${task.accuracy_bps ? task.accuracy_bps / 100 : 0}%`, ShieldCheck],
+    ["Log root", truncateMiddle(task.log_root), FileOutput],
+  ] as const;
+
   return (
     <div className="space-y-6">
-      <div>
+      <section className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
         <h1 className="text-3xl font-semibold text-zinc-950">Task detail</h1>
-        <p className="mt-2 text-sm text-zinc-600">Task ID {task.id}</p>
-      </div>
+        <p className="mt-2 break-all text-sm text-zinc-600">Task ID {task.id}</p>
+      </section>
       <div className="grid gap-4 md:grid-cols-4">
-        <Card className="p-5">
-          <p className="text-sm text-zinc-500">Status</p>
-          <p className="mt-2 text-2xl font-semibold text-zinc-950">{task.status}</p>
-        </Card>
-        <Card className="p-5">
-          <p className="text-sm text-zinc-500">Price</p>
-          <p className="mt-2 text-2xl font-semibold text-zinc-950">{formatOg(task.price_wei)}</p>
-        </Card>
-        <Card className="p-5">
-          <p className="text-sm text-zinc-500">Accuracy</p>
-          <p className="mt-2 text-2xl font-semibold text-zinc-950">{task.accuracy_bps ? task.accuracy_bps / 100 : 0}%</p>
-        </Card>
-        <Card className="p-5">
-          <p className="text-sm text-zinc-500">Log root</p>
-          <p className="mt-2 text-sm font-semibold text-zinc-950">{truncateMiddle(task.log_root)}</p>
-        </Card>
+        {stats.map(([label, value, Icon]) => (
+          <Card key={label} className="p-5">
+            <Icon className="text-emerald-700" size={20} />
+            <p className="mt-3 text-sm text-zinc-500">{label}</p>
+            <p className="mt-2 break-words text-2xl font-semibold text-zinc-950">{value}</p>
+          </Card>
+        ))}
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <Card className="p-5">
-          <h2 className="font-semibold text-zinc-950">Input</h2>
+          <div className="flex items-center gap-2">
+            <FileInput size={18} className="text-emerald-700" />
+            <h2 className="font-semibold text-zinc-950">Input</h2>
+          </div>
           <pre className="mt-3 overflow-auto rounded-md bg-zinc-950 p-4 text-xs text-zinc-100">
             {JSON.stringify(task.input, null, 2)}
           </pre>
         </Card>
         <Card className="p-5">
-          <h2 className="font-semibold text-zinc-950">Output</h2>
+          <div className="flex items-center gap-2">
+            <FileOutput size={18} className="text-emerald-700" />
+            <h2 className="font-semibold text-zinc-950">Output</h2>
+          </div>
           <pre className="mt-3 overflow-auto rounded-md bg-zinc-950 p-4 text-xs text-zinc-100">
             {JSON.stringify(task.output, null, 2)}
           </pre>
         </Card>
       </div>
       <Card className="p-5">
-        <h2 className="font-semibold text-zinc-950">On-chain proof</h2>
+        <div className="flex items-center gap-2">
+          <ShieldCheck size={18} className="text-emerald-700" />
+          <h2 className="font-semibold text-zinc-950">On-chain proof</h2>
+        </div>
         <div className="mt-4 flex flex-wrap gap-3 text-sm">
           {task.payment_tx_hash ? (
             <a className="inline-flex items-center gap-1 text-emerald-700" href={explorerTxUrl(task.payment_tx_hash)}>

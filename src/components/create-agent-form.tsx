@@ -1,6 +1,6 @@
 "use client";
 
-import { UploadCloud, WalletCards } from "lucide-react";
+import { Database, FileJson2, Rocket, UploadCloud, WalletCards } from "lucide-react";
 import { useState } from "react";
 import { useAccount, useWriteContract } from "wagmi";
 import { agentForgeAbi } from "@/lib/contract";
@@ -63,7 +63,8 @@ export function CreateAgentForm() {
   }
 
   return (
-    <Card className="p-6">
+    <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+      <Card className="p-6">
       <form
         className="grid gap-5"
         action={(formData) => {
@@ -74,7 +75,7 @@ export function CreateAgentForm() {
           });
         }}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 border-b border-stone-100 pb-5">
           <span className="flex size-10 items-center justify-center rounded-md bg-emerald-50 text-emerald-700">
             <UploadCloud size={20} />
           </span>
@@ -94,7 +95,7 @@ export function CreateAgentForm() {
             <select
               id="category"
               name="category"
-              className="h-10 w-full rounded-md border border-zinc-200 bg-white px-3 text-sm"
+              className="h-10 w-full rounded-md border border-stone-200 bg-white px-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
               required
             >
               {categories.map((category) => (
@@ -159,6 +160,20 @@ export function CreateAgentForm() {
           </a>
         ) : null}
       </form>
-    </Card>
+      </Card>
+      <aside className="space-y-3">
+        {[
+          [Database, "1. Storage", "Dataset and public metadata are uploaded to 0G Storage."],
+          [Rocket, "2. Agent ID", "Your wallet registers the agent on 0G Galileo."],
+          [FileJson2, "3. Marketplace", "Supabase stores searchable metadata for fast browsing."],
+        ].map(([Icon, title, copy]) => (
+          <Card key={title as string} className="p-4">
+            <Icon className="text-emerald-700" size={20} />
+            <p className="mt-3 font-semibold text-zinc-950">{title as string}</p>
+            <p className="mt-1 text-sm leading-6 text-zinc-600">{copy as string}</p>
+          </Card>
+        ))}
+      </aside>
+    </div>
   );
 }
